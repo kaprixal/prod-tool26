@@ -19,7 +19,7 @@ const TANKS = [
 
 const DPS = [
   'anran', 'ashe', 'bastion', 'cassidy', 'echo', 'emre', 'freja',
-  'genji', 'hanzo', 'junkrat', 'mei', 'pharah',
+  'genji', 'hanzo', 'hudson', 'junkrat', 'mei', 'pharah',
   'reaper', 'shion', 'sierra', 'sojourn', 'soldier76', 'symmetra',
   'torbjorn', 'tracer', 'vendetta', 'venture', 'widowmaker',
 ];

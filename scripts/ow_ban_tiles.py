@@ -3,6 +3,8 @@
 
   python scripts/ow_ban_tiles.py            Build every hero
   python scripts/ow_ban_tiles.py doctrine   Build the named tiles only
+  python scripts/ow_ban_tiles.py doctrine --portrait art.png
+                                           Build one tile from a local portrait
 
 Needs Pillow. To add a hero, add them to HEROES and to OwBanOverlay.jsx.
 scripts/game_maps.py uses build_hero_report here to check the screen is up to date.
@@ -51,7 +53,9 @@ GRADIENT = [
     (1.00, (235, 220, 217)),
 ]
 
-# Tile name: wiki file name and label. D.Mon and Doctrine have no 2D art on the wiki yet.
+# Tile name: wiki file name and label. D.Mon, Doctrine and Hudson have no 2D art on the wiki yet.
+# The D.Mon and Doctrine tiles were built from 2D portraits with --portrait, so rebuilding them
+# from the wiki puts the 3D icons back until the wiki adds their Hero files.
 HEROES = {
     "ana": ("Ana Hero.png", "Ana"),
     "anran": ("Anran Hero.png", "Anran"),
@@ -71,6 +75,7 @@ HEROES = {
     "genji": ("Genji Hero.png", "Genji"),
     "hanzo": ("Hanzo Hero.png", "Hanzo"),
     "hazard": ("Hazard Hero.png", "Hazard"),
+    "hudson": ("Icon-Hudson.png", "Hudson"),
     "illari": ("Illari Hero.png", "Illari"),
     "jetpack_cat": ("Jetpack Cat Hero.png", "Jetpack\nCat"),
     "junkerqueen": ("Junker Queen Hero.png", "Junker\nQueen"),
@@ -263,15 +268,26 @@ def build_hero_report():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("names", nargs="*", metavar="NAME")
+    parser.add_argument(
+        "--portrait", type=Path, metavar="PATH",
+        help="build the one named tile from this image instead of the wiki's",
+    )
     args = parser.parse_args()
     unknown = set(args.names) - set(HEROES)
     if unknown:
         parser.error(f"unknown heroes: {', '.join(sorted(unknown))}")
+    if args.portrait and len(args.names) != 1:
+        parser.error("--portrait needs exactly one NAME")
 
     skipped = []
     for name in args.names or HEROES:
         file_name, label = HEROES[name]
-        portrait = fetch_portrait(file_name)
+        if args.portrait:
+            from PIL import Image
+
+            portrait = Image.open(args.portrait).convert("RGBA")
+        else:
+            portrait = fetch_portrait(file_name)
         # With no transparency the gradient can't show, so keep the existing tile.
         if portrait.getchannel("A").getextrema()[0] == 255:
             skipped.append(name)

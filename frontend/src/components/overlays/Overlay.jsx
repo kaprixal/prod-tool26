@@ -62,6 +62,23 @@ const MR_BO5_T2 = ['mr4', 'mr5', 'mr6'];
 const MR_BO3_T1 = ['mr7', 'mr8'];
 const MR_BO3_T2 = ['mr9', 'mr10'];
 
+/* OW ban indicator: one side of the format box per team. The portrait is the
+   ban screen's tile cropped to its 114px portrait window at (8, 9). */
+function renderOwBans(bans, team) {
+  const heroes = Object.keys(bans).filter((hero) => bans[hero] === team);
+  if (heroes.length === 0) return null;
+  return (
+    <div className={`ow-overlay-bans ow-overlay-bans-${team}`} style={{ zIndex: 3 }}>
+      {heroes.map((hero) => (
+        <div key={hero} className="ow-ban-portrait">
+          <img src={asset(`/assets/ow_ban_assets/${hero}.png`)} alt={hero} />
+        </div>
+      ))}
+      <div className="ow-ban-label">BAN</div>
+    </div>
+  );
+}
+
 /* Render a group of pips/squares with their legacy IDs */
 function renderPipGroup(items, filledCount, className) {
   return items.map((item, i) => {
@@ -210,6 +227,8 @@ export default function Overlay() {
           <>
             <div className="font-integral-bold ow-overlay-format capitalize">{formatLabel}</div>
             <div className="font-integral-bold ow-overlay-title capitalize" style={{ marginTop: 4 }}>{streamTitle}</div>
+            {renderOwBans(state.owBans || {}, 't1')}
+            {renderOwBans(state.owBans || {}, 't2')}
           </>
         )}
 

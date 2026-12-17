@@ -283,6 +283,54 @@ html, body, #root {
   font-size: 16px;
   text-align: center;
 }
+/* Ban indicator: sits in the gaps either side of the format box (670-1250px),
+   label next to the box, portraits growing outward. */
+.ow-overlay-bans {
+  position: absolute;
+  top: 11px;
+  height: 40px;
+  display: flex;
+  gap: 2px;
+}
+.ow-overlay-bans-t1 {
+  right: 1256px;
+}
+.ow-overlay-bans-t2 {
+  left: 1256px;
+  flex-direction: row-reverse;
+}
+.ow-ban-portrait {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.67);
+}
+/* Tile is 129x164 with the portrait window at (8, 9), 114px square; 40/114 scale */
+.ow-ban-portrait img {
+  position: absolute;
+  width: 45.26px;
+  left: -2.81px;
+  top: -3.16px;
+}
+.ow-ban-label {
+  width: 13px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: white;
+}
+.ow-overlay-bans-t1 .ow-ban-label {
+  background: #6FC7EB;
+  transform: rotate(180deg);
+}
+.ow-overlay-bans-t2 .ow-ban-label {
+  background: #DC4633;
+}
 .ow-overlay-title {
   top: 10px;
   width: 494px;
