@@ -14,3 +14,18 @@ CIE2024/
 .env
 .env.*
 !.env.example
+
+# Build output
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local databases
+backend/data/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal

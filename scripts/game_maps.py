@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
-sys.dont_write_bytecode = True  # backend/__pycache__ is tracked in git
+sys.dont_write_bytecode = True
 
 from game_data import MR_MAPS, OW_MAPS, VAL_MAPS  # noqa: E402
 from ow_ban_tiles import build_hero_report  # noqa: E402
@@ -49,7 +49,7 @@ If an Overwatch map is Stadium-only, add its key to `OW_STADIUM_ONLY` in `script
 
 
 def fetch_json(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "prod-tool26-map-check"})
+    request = urllib.request.Request(url, headers={"User-Agent": "proddr-map-check"})
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
 
