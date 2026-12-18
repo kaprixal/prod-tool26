@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { updatePredictions } from '../../api';
+import { updatePredictions, playFantuanAnim } from '../../api';
 import { makeDefaultPredictions } from '../../localStore';
 
 /**
@@ -60,9 +60,29 @@ export default function PredictionsSubTab({ state, onUpdate }) {
         </div>
       </div>
 
+      <div className="mb-3 p-2 bg-gray-700 rounded-lg">
+        <h2 className="mb-2 text-gray-400">CHAT ANIMATIONS</h2>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            className="flex-1 px-4 py-1 rounded font-semibold bg-teal-700 hover:bg-teal-600 text-white"
+            onClick={() => playFantuanAnim('checkpoint')}
+          >
+            CHECKPOINT
+          </button>
+          <button
+            type="button"
+            className="flex-1 px-4 py-1 rounded font-semibold bg-teal-700 hover:bg-teal-600 text-white"
+            onClick={() => playFantuanAnim('arrival')}
+          >
+            ARRIVAL
+          </button>
+        </div>
+      </div>
+
       <div className="mb-2 p-2 bg-gray-700 rounded-lg">
         <h2 className="mb-2 text-gray-400">PREDICTIONS</h2>
-        <div className="grid grid-cols-[1.5rem_1fr_1fr_8rem_4rem] gap-x-2 gap-y-2 items-center text-xs">
+        <div className="grid grid-cols-[1rem_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_3rem] gap-x-2 gap-y-2 items-center text-xs">
           <span />
           <span className="text-gray-400">Name</span>
           <span className="text-gray-400">Role</span>
@@ -73,20 +93,20 @@ export default function PredictionsSubTab({ state, onUpdate }) {
               <span className="text-gray-400 text-right">{i + 1}</span>
               <input
                 type="text"
-                className="bg-gray-800 h-6 rounded-md p-1"
+                className="bg-gray-800 h-6 rounded-md p-1 w-full min-w-0"
                 placeholder="kaprixal"
                 value={entry.name}
                 onChange={handleChange(i, 'name')}
               />
               <input
                 type="text"
-                className="bg-gray-800 h-6 rounded-md p-1"
+                className="bg-gray-800 h-6 rounded-md p-1 w-full min-w-0"
                 placeholder="UofT Caster"
                 value={entry.role}
                 onChange={handleChange(i, 'role')}
               />
               <select
-                className="bg-gray-800 h-6 rounded-md"
+                className="bg-gray-800 h-6 rounded-md w-full min-w-0"
                 value={entry.pick}
                 onChange={handleChange(i, 'pick')}
               >
@@ -96,7 +116,7 @@ export default function PredictionsSubTab({ state, onUpdate }) {
               </select>
               <input
                 type="text"
-                className="bg-gray-800 h-6 rounded-md p-1"
+                className="bg-gray-800 h-6 rounded-md p-1 w-full min-w-0"
                 placeholder="2-1"
                 value={entry.score}
                 onChange={handleChange(i, 'score')}

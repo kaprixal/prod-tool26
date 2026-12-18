@@ -122,6 +122,10 @@ export function updatePredictions(data) {
   return store.updatePredictions(data);
 }
 
+export function playFantuanAnim(type) {
+  return store.playFantuanAnim(type);
+}
+
 /** Style presets whose caster screens can swap their bottom half for predictions. */
 export const PREDICTION_PRESETS = ['UTESFANTUAN'];
 

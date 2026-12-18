@@ -331,6 +331,13 @@ export function updatePredictions({ show, entries }) {
   return saveState(s);
 }
 
+/** type: 'checkpoint' | 'arrival'. A new nonce makes the Fantuan overlay play it once. */
+export function playFantuanAnim(type) {
+  const s = getState();
+  s.fantuanAnim = { type, nonce: Date.now() };
+  return saveState(s);
+}
+
 export function setStylePreset(presetId) {
   const s = getState();
   s.stylePreset = presetId;
