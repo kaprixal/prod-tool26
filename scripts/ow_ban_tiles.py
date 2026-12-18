@@ -116,7 +116,7 @@ HEROES = {
 
 
 def fetch(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "prod-tool26-ban-tiles"})
+    request = urllib.request.Request(url, headers={"User-Agent": "proddr-ban-tiles"})
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
 
