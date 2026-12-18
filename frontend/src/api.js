@@ -118,6 +118,13 @@ export function setStylePreset(presetId) {
   return store.setStylePreset(presetId);
 }
 
+export function updatePredictions(data) {
+  return store.updatePredictions(data);
+}
+
+/** Style presets whose caster screens can swap their bottom half for predictions. */
+export const PREDICTION_PRESETS = ['UTESFANTUAN'];
+
 export function setTftLobbyHistoryPlayerKey(playerKey) {
   return store.setTftLobbyHistoryPlayerKey(playerKey);
 }

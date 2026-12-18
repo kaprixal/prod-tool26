@@ -1,12 +1,6 @@
 import { usePolledState } from '../../hooks/usePolledState';
-import { asset, presetAsset } from '../../api';
-import Slideshow from './Slideshow';
-
-const slideshowModules = import.meta.glob(
-  './assets/sponsor_slideshow/*.{png,jpg,jpeg,webp,gif}',
-  { eager: true }
-);
-const SLIDESHOW_IMGS = Object.values(slideshowModules).map((m) => m.default);
+import { presetAsset } from '../../api';
+import CasterScreenBottom from './CasterScreenBottom';
 
 /**
  * 1-guest interview cam overlay.
@@ -16,20 +10,6 @@ const SLIDESHOW_IMGS = Object.values(slideshowModules).map((m) => m.default);
 export default function GuestOverlay() {
   const { state } = usePolledState(1000);
   if (!state) return null;
-
-  const cm = state.currMatch || '1';
-  const match = state.matches?.[cm];
-  const t1score = match?.t1TotalScore ?? 0;
-  const t2score = match?.t2TotalScore ?? 0;
-  const gameLogoMap = { ow2: 'ow', lol: 'lol', val: 'val', mr: 'mr', dl: 'dl', cs2: 'cs2', tft: 'tft' };
-  const defaultLogo = asset(`/assets/game_logos/${gameLogoMap[match?.game] || 'blank'}.png`);
-  const t1logo = match?.team1?.logo || defaultLogo;
-  const t2logo = match?.team2?.logo || defaultLogo;
-
-  const isZeroZero = t1score === 0 && t2score === 0;
-  const vsSrc = isZeroZero
-    ? presetAsset('casters_and_interviews', 'casters_vs_1.png')
-    : presetAsset('casters_and_interviews', 'casters_vs_2.png');
 
   return (
     <div className="stack-container text-white">
@@ -45,71 +25,10 @@ export default function GuestOverlay() {
       <div id="caster-2-name" className="font-built-bold text-4xl">{state.guest1?.name}</div>
       <div id="caster-2-tag" className="font-built-bold text-2xl">{state.guest1?.info}</div>
 
-      {/* Title */}
-      <div className="flex flex-col">
-        <div id="caster-streamtitle" className="font-built-bold text-4xl text-center">{state.streamTitle}</div>
-        <div id="caster-subtitle" className="font-built-bold text-center text-2xl">{state.subtitle}</div>
-      </div>
-
-      <div id="divider" />
-
-      {/* Team logos */}
-      <img
-        src={t1logo}
-        onError={(e) => { e.target.src = defaultLogo; }}
-        style={{
-          position: 'absolute',
-          height: 136,
-          width: 136,
-          objectFit: 'contain',
-          zIndex: 3,
-          top: 868,
-          left: isZeroZero ? 1229 : 1170,
-        }}
-        alt=""
-      />
-      <img
-        src={t2logo}
-        onError={(e) => { e.target.src = defaultLogo; }}
-        style={{
-          position: 'absolute',
-          height: 136,
-          width: 136,
-          objectFit: 'contain',
-          zIndex: 3,
-          top: 868,
-          left: isZeroZero ? 1595 : 1640,
-        }}
-        alt=""
-      />
-
-      {/* VS asset */}
-      <img className="stacked-image" src={vsSrc} style={{ zIndex: 2 }} alt="" />
-
-      {/* Score */}
-      {!isZeroZero && (
-        <div
-          className="text-center font-integral-bold"
-          style={{
-            fontSize: 80,
-            borderRadius: 38,
-            fontWeight: 900,
-            position: 'absolute',
-            top: 875,
-            left: 1340,
-            width: 259.53,
-            height: 115,
-            zIndex: 3,
-            color: '#172953',
-          }}
-        >
-          {t1score} - {t2score}
-        </div>
-      )}
-
       {/* Background */}
       <img className="stacked-image" src={presetAsset('casters_and_interviews', 'interview_cam_box.png')} alt="" />
-    <Slideshow images={SLIDESHOW_IMGS} top={873} left={140} width={300} height={120} interval={5000}/>
+
+      <CasterScreenBottom state={state} camBoxWidth={1247} />
     </div>
   );
 }

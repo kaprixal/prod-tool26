@@ -2,6 +2,7 @@ import { useState } from 'react';
 import InfoSubTab from './InfoSubTab';
 import ScheduleSubTab from './ScheduleSubTab';
 import PanelSubTab from './PanelSubTab';
+import PredictionsSubTab from './PredictionsSubTab';
 
 export default function GeneralTab({ state, gameData, onUpdate }) {
   const [subTab, setSubTab] = useState('info');
@@ -10,6 +11,7 @@ export default function GeneralTab({ state, gameData, onUpdate }) {
     { key: 'info', label: 'INFO' },
     { key: 'schedule', label: 'SCHEDULE' },
     { key: 'panels', label: 'PANELS' },
+    { key: 'predictions', label: 'PREDICTIONS' },
   ];
 
   return (
@@ -33,6 +35,7 @@ export default function GeneralTab({ state, gameData, onUpdate }) {
         {subTab === 'info' && <InfoSubTab state={state} onUpdate={onUpdate} />}
         {subTab === 'schedule' && <ScheduleSubTab state={state} onUpdate={onUpdate} />}
         {subTab === 'panels' && <PanelSubTab state={state} onUpdate={onUpdate} />}
+        {subTab === 'predictions' && <PredictionsSubTab state={state} onUpdate={onUpdate} />}
       </div>
     </>
   );

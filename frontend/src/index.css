@@ -112,6 +112,10 @@ html, body, #root {
   --font-built: 'BuiltTilting';
   --font-integral: 'IntegralCF';
 }
+:root[data-style="UTESFANTUAN"] {
+  --font-built: 'BuiltTilting';
+  --font-integral: 'IntegralCF';
+}
 
 /* Font utility classes */
 .font-built-bold { font-family: var(--font-built); font-weight: bold; }
@@ -1125,4 +1129,16 @@ html, body, #root {
   justify-content: center;
   align-items: center;
   text-transform: uppercase;
+}
+
+/* ===== Predictions panel (UTES Fantuan caster screens) ===== */
+@keyframes prediction-card-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.prediction-card {
+  animation: prediction-card-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes caster-bottom-fade-in {
+  from { opacity: 0; }
 }

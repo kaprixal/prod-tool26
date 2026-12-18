@@ -30,6 +30,18 @@ STYLE_PRESETS = {
         "assetFolder": "UTES2026",
         "positions": {},
     },
+    # UTES 2026 for the Fantuan-sponsored stream: the caster screens' bottom
+    # half can switch to the Fantuan predictions panel.
+    "UTESFANTUAN": {
+        "id": "UTESFANTUAN",
+        "label": "UTES Fantuan",
+        "fonts": {
+            "built": "BuiltTilting",
+            "integral": "IntegralCF",
+        },
+        "assetFolder": "UTESFANTUAN",
+        "positions": {},
+    },
 }
 
 

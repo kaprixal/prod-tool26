@@ -15,6 +15,17 @@ function makeDefaultPanelists(count) {
   );
 }
 
+export const PREDICTION_COUNT = 6;
+
+export function makeDefaultPredictions() {
+  return {
+    show: false,
+    entries: Array.from({ length: PREDICTION_COUNT }, () => ({
+      name: '', role: '', pick: '', score: '',
+    })),
+  };
+}
+
 function makeDefaultPlayer() {
   return { name: '', character: '+', role: '+' };
 }
@@ -59,6 +70,7 @@ export function makeDefaultState() {
       '3': { ...makeDefaultMatch(), game: '', format: 'ft2', details: '' },
     },
     owBans: {},
+    predictions: makeDefaultPredictions(),
     panelists: {
       '2': makeDefaultPanelists(2),
       '3': makeDefaultPanelists(3),
@@ -163,7 +175,13 @@ export function getState() {
       const parsed = JSON.parse(raw);
       // Ensure all expected keys exist (defensive merge with defaults)
       const def = makeDefaultState();
-      return { ...def, ...parsed, matches: { ...def.matches, ...parsed.matches }, panelists: { ...def.panelists, ...(parsed.panelists || {}) } };
+      return {
+        ...def,
+        ...parsed,
+        matches: { ...def.matches, ...parsed.matches },
+        panelists: { ...def.panelists, ...(parsed.panelists || {}) },
+        predictions: { ...def.predictions, ...(parsed.predictions || {}) },
+      };
     }
   } catch (e) {
     console.warn('[localStore] Could not read state:', e);
@@ -302,6 +320,14 @@ export function updatePanelInfo(count, panelists) {
   if (!s.panelists) s.panelists = {};
   s.panelists[String(count)] = panelists;
   s.panelCount = String(count);
+  return saveState(s);
+}
+
+/** entries: up to PREDICTION_COUNT of { name, role, pick: 't1' | 't2' | '', score } */
+export function updatePredictions({ show, entries }) {
+  const s = getState();
+  if (show !== undefined) s.predictions.show = show;
+  if (entries !== undefined) s.predictions.entries = entries;
   return saveState(s);
 }
 
